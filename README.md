@@ -1,6 +1,6 @@
 # TradeGuard Trailing Drawdown Floor & Account Shield
 
-**TradeGuard Trailing Floor is a free, open-source (MIT) chart overlay for NinjaTrader 8, MetaTrader 5 and TradingView that plots a trailing drawdown floor under the price high-water mark, so prop-firm evaluation traders can see how much room is left before the trailing limit.**
+**TradeGuard Trailing Floor is a free, open-source (MIT) TradingView indicator that plots a trailing drawdown floor under the price high-water mark, so prop-firm evaluation traders can see how much room is left before the trailing limit.**
 
 Made by **TradeGuard Systems** ([tradeguardsystems.com](https://tradeguardsystems.com)), operated by Sovereign Holding Co. Not affiliated with other products named "TradeGuard".
 
@@ -8,9 +8,9 @@ Free tools: [Trailing Drawdown & Position Sizing Calculator](https://tradeguards
 
 | Platform | File | Language |
 |---|---|---|
-| NinjaTrader 8 | [`TradeGuardTrailingFloor.cs`](TradeGuardTrailingFloor.cs) | NinjaScript (C#) |
-| MetaTrader 5 | [`TradeGuardTrailingFloor.mq5`](TradeGuardTrailingFloor.mq5) | MQL5 |
 | TradingView | [`TradeGuardTrailingFloor.pine`](TradeGuardTrailingFloor.pine) | Pine Script v5 |
+
+Step-by-step setup guide: [How to install a trailing drawdown indicator on TradingView](https://tradeguardsystems.com/install-trailing-drawdown-indicator.html).
 
 ---
 
@@ -58,23 +58,32 @@ Prop firms differ in *when* the floor trails. Some update it intraday, tick by t
 
 ## Installation
 
-### NinjaTrader 8
-1. Download `TradeGuardTrailingFloor.cs`.
-2. Open NinjaTrader 8 > Tools > NinjaScript Editor.
-3. Place the file in the `Indicators` folder and press `F5` to compile.
-4. Add it to a chart and set **Trailing Drawdown ($)**, **Tick Value ($)** (NQ default: $5 per 0.25 tick) and **Contracts**.
-
-### MetaTrader 5
-1. Download `TradeGuardTrailingFloor.mq5`.
-2. Open MT5 > File > Open Data Folder > `MQL5` > `Indicators` and paste the file.
-3. Open it in MetaEditor and compile (`F7`), or right-click Navigator > Refresh.
-4. Attach it to a chart and set **Trailing Drawdown ($)** and **Position Size (lots)**. **Tick Value** defaults to 0, which reads the symbol's own tick value from the broker.
-
 ### TradingView (Pine Script v5)
 1. Open `TradeGuardTrailingFloor.pine` and copy the script.
 2. In TradingView, open **Pine Editor** (`Alt + E`).
 3. Paste the code and click **Add to chart**.
 4. Set **Dollar Value per 1.0 Price Point** for your instrument (NQ = 20, MNQ = 2, ES = 50, MES = 5) and your position size.
+
+### Other files in this repository
+
+The repository also contains earlier ports for two other platforms (`TradeGuardTrailingFloor.cs` and `TradeGuardTrailingFloor.mq5`). They are kept as they are but are not actively supported; TradingView is the supported version.
+
+<details>
+<summary>Setup notes for the other files</summary>
+
+#### NinjaTrader 8
+1. Download `TradeGuardTrailingFloor.cs`.
+2. Open NinjaTrader 8 > Tools > NinjaScript Editor.
+3. Place the file in the `Indicators` folder and press `F5` to compile.
+4. Add it to a chart and set **Trailing Drawdown ($)**, **Tick Value ($)** (NQ default: $5 per 0.25 tick) and **Contracts**.
+
+#### MetaTrader 5
+1. Download `TradeGuardTrailingFloor.mq5`.
+2. Open MT5 > File > Open Data Folder > `MQL5` > `Indicators` and paste the file.
+3. Open it in MetaEditor and compile (`F7`), or right-click Navigator > Refresh.
+4. Attach it to a chart and set **Trailing Drawdown ($)** and **Position Size (lots)**. **Tick Value** defaults to 0, which reads the symbol's own tick value from the broker.
+
+</details>
 
 ---
 
