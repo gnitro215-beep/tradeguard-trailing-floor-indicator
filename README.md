@@ -18,7 +18,7 @@ Step-by-step setup guide: [How to install a trailing drawdown indicator on Tradi
 
 - **High-water mark (blue):** the highest price reached on the chart since the indicator started (or since the session began, on TradingView with daily reset on).
 - **Trailing floor (red):** the high-water mark minus your drawdown allowance, converted from dollars into price. It only moves up, never down.
-- **Breach shading and alert (TradingView):** the background turns red while price closes below the floor, and a "Price crossed below TradeGuard floor" alert condition is available. On non-futures charts a reminder asks you to set the dollar value per point for that symbol.
+- **Breach shading and alert (TradingView):** the background turns red while price closes below the floor, and a "Price crossed below TradeGuard floor" alert condition is available. On non-futures charts a reminder asks you to set the dollar value per point for that symbol. On futures charts, a red warning appears if the dollar value per point does not match the contract (for example ES at $50 while the setting is still the NQ default of $20), and shows how far off the floor is.
 
 ### What it does *not* do
 

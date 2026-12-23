@@ -36,8 +36,19 @@ breached = close < trailing_floor
 bgcolor(breached ? color.new(color.red, 85) : na, title="Floor Breach Shading")
 alertcondition(ta.crossunder(close, trailing_floor), title="Price crossed below TradeGuard floor", message="{{ticker}} closed below the TradeGuard trailing floor")
 
-// Point value reminder on non-futures charts (defaults assume NQ at $20 per point)
+// Point value check (defaults assume NQ at $20 per point)
+// Non-futures charts: always remind the user to set the point value.
+// Futures charts: warn when the input doesn't match the symbol's own point value (e.g. ES = $50 with the NQ default of $20).
 var table warn_table = table.new(position.bottom_right, 1, 1)
-if barstate.islast and syminfo.type != "futures"
-    warn_text = "Not a futures chart: set 'Dollar Value per 1.0 Price Point' for " + syminfo.ticker + " (symbol point value: " + str.tostring(syminfo.pointvalue) + ")"
-    table.cell(warn_table, 0, 0, warn_text, text_color=color.white, bgcolor=color.new(color.orange, 20), text_size=size.small)
+if barstate.islast
+    is_futures      = syminfo.type == "futures"
+    point_mismatch  = is_futures and syminfo.pointvalue > 0 and math.abs(tick_value - syminfo.pointvalue) > 0.0001
+    if not is_futures
+        warn_text = "Not a futures chart: set 'Dollar Value per 1.0 Price Point' for " + syminfo.ticker + " (symbol point value: " + str.tostring(syminfo.pointvalue) + ")"
+        table.cell(warn_table, 0, 0, warn_text, text_color=color.white, bgcolor=color.new(color.orange, 20), text_size=size.small)
+    else if point_mismatch
+        correct_points = drawdown_buffer / (syminfo.pointvalue * contract_size)
+        warn_text = "Point value mismatch: " + syminfo.ticker + " is $" + str.tostring(syminfo.pointvalue) + " per point, but 'Dollar Value per 1.0 Price Point' is set to $" + str.tostring(tick_value) + ". The floor is drawn " + str.tostring(buffer_points, "#.##") + " pts below the high; at $" + str.tostring(syminfo.pointvalue) + " it would be " + str.tostring(correct_points, "#.##") + " pts. Change the setting to " + str.tostring(syminfo.pointvalue) + "."
+        table.cell(warn_table, 0, 0, warn_text, text_color=color.white, bgcolor=color.new(color.red, 10), text_size=size.small)
+    else
+        table.clear(warn_table, 0, 0)
